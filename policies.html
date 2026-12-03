@@ -136,7 +136,7 @@
         <section id="shipping">
           <h2>Shipping</h2>
           <h3>Cost</h3>
-          <p>Shipping is a flat <strong>$6</strong> per order, and <strong>free on orders of $50 or more</strong> (before shipping).</p>
+          <p>Shipping is a flat <strong>$6</strong> per order, and <strong>free on orders of $30 or more</strong> (before shipping).</p>
           <h3>Processing time</h3>
           <p>Orders usually ship within <strong>3–5 business days</strong> (Monday to Friday, excluding holidays).</p>
           <h3>Delivery</h3>
@@ -219,7 +219,7 @@
 </footer>
 
 <script>
-  function getCart(){ try { return JSON.parse(localStorage.getItem('caCart')) || []; } catch(e){ return []; } }
+  function getCart(){ try { return JSON.parse(localStorage.getItem('caCart2ml')) || []; } catch(e){ return []; } }
   document.getElementById('cartCount').textContent = getCart().reduce((n, i) => n + i.qty, 0);
 
   /* ---- Mobile menu ---- */

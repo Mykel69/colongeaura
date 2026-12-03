@@ -197,11 +197,11 @@
 
   // Keep these two in step with the Cloudflare Worker and policies.html.
   const SHIPPING_FEE = 6;
-  const FREE_SHIPPING_AT = 50;
+  const FREE_SHIPPING_AT = 30;
   function shippingFor(subtotal){ return subtotal >= FREE_SHIPPING_AT ? 0 : SHIPPING_FEE; }
 
-  function getCart(){ try { return JSON.parse(localStorage.getItem('caCart')) || []; } catch(e){ return []; } }
-  function saveCart(cart){ localStorage.setItem('caCart', JSON.stringify(cart)); }
+  function getCart(){ try { return JSON.parse(localStorage.getItem('caCart2ml')) || []; } catch(e){ return []; } }
+  function saveCart(cart){ localStorage.setItem('caCart2ml', JSON.stringify(cart)); }
   function cartCount(cart){ return cart.reduce((n, i) => n + i.qty, 0); }
   function cartTotal(cart){ return cart.reduce((sum, i) => sum + i.price * i.qty, 0); }
 
@@ -248,7 +248,7 @@
         <div class="info">
           <span class="house">${i.house}</span>
           <span class="name">${i.name}</span>
-          <span class="qty">${i.qty} × $${i.price} · 5ml</span>
+          <span class="qty">${i.qty} × $${i.price} · 2ml</span>
         </div>
         <div class="right">
           <div class="line-total">$${i.price * i.qty}</div>

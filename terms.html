@@ -136,7 +136,7 @@
 
         <section id="products">
           <h2>What you're buying</h2>
-          <p>Each item is a <strong>5ml decant</strong>: genuine fragrance that we pour from an authentic, retail-purchased bottle into a separate glass atomiser. You do <strong>not</strong> receive the brand's original bottle or packaging.</p>
+          <p>Each item is a <strong>2ml decant</strong>: genuine fragrance that we pour from an authentic, retail-purchased bottle into a separate glass atomiser. You do <strong>not</strong> receive the brand's original bottle or packaging.</p>
           <p>Product photos show the source bottle, not the item shipped, and may be edited for lighting and background. Colors can look different on your screen.</p>
           <p>Scent descriptions are general guides. Fragrance can smell different and last for different lengths of time on different people.</p>
         </section>
@@ -206,7 +206,7 @@
 </footer>
 
 <script>
-  function getCart(){ try { return JSON.parse(localStorage.getItem('caCart')) || []; } catch(e){ return []; } }
+  function getCart(){ try { return JSON.parse(localStorage.getItem('caCart2ml')) || []; } catch(e){ return []; } }
   document.getElementById('cartCount').textContent = getCart().reduce((n, i) => n + i.qty, 0);
 
   /* ---- Mobile menu ---- */

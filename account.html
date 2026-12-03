@@ -182,7 +182,7 @@
     'sb_publishable_yC2EFnC_Xwu-k_Ulsyf1wQ_q8ALEBhO'
   );
 
-  function getCart(){ try { return JSON.parse(localStorage.getItem('caCart')) || []; } catch(e){ return []; } }
+  function getCart(){ try { return JSON.parse(localStorage.getItem('caCart2ml')) || []; } catch(e){ return []; } }
   function cartCount(cart){ return cart.reduce((n, i) => n + i.qty, 0); }
   document.getElementById('cartCount').textContent = cartCount(getCart());
 
