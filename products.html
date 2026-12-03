@@ -143,6 +143,8 @@
   .foot-links{display:flex;gap:22px;flex-wrap:wrap;width:100%;border-top:1px solid var(--line);padding-top:18px}
   .foot-links a{color:var(--muted);font-size:.8rem;letter-spacing:.04em;transition:color .25s}
   .foot-links a:hover{color:var(--gold)}
+  .card.sold .add,.card.sold .add:hover{background:transparent;color:var(--muted-2);border-color:var(--line);cursor:default;transform:none}
+  .card.sold .bottle,.card.sold .media{opacity:.4}
 </style>
 </head>
 <body>
@@ -304,6 +306,7 @@
     const card = document.createElement('article');
     card.className = 'card';
     card.dataset.cat = f.cat;
+    card.dataset.name = f.name;
     card.style.setProperty('--aura', f.aura);
 
     const media = document.createElement('div');
@@ -387,6 +390,20 @@
   search.addEventListener('input', applyView);
   sort.addEventListener('change', applyView);
   applyView(); // browsers may restore the search box or sort choice on "Back"
+
+  /* ---- Sold out (the list lives in stock.json) ---- */
+  fetch('stock.json', { cache: 'no-store' })
+    .then(res => res.json())
+    .then(({ soldOut = [] }) => {
+      document.querySelectorAll('.card').forEach(card => {
+        if (!soldOut.includes(card.dataset.name)) return;
+        card.classList.add('sold');
+        const button = card.querySelector('.add');
+        button.disabled = true;
+        button.textContent = 'Sold out';
+      });
+    })
+    .catch(() => {}); // checkout still refuses sold-out items if this fails
 
   /* ---- Mobile menu ---- */
   const menuBtn = document.getElementById('menuBtn');

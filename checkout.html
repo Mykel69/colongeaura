@@ -133,6 +133,8 @@
   .foot-links{display:flex;gap:22px;flex-wrap:wrap;width:100%;border-top:1px solid var(--line);padding-top:18px}
   .foot-links a{color:var(--muted);font-size:.8rem;letter-spacing:.04em;transition:color .25s}
   .foot-links a:hover{color:var(--gold)}
+  .bag-item.sold{border-color:#e07050}
+  .bag-item.sold .qty{color:#e07050}
 </style>
 </head>
 <body>
@@ -214,6 +216,19 @@
 
   const bagBody = document.getElementById('bagBody');
 
+  // Sold-out list (stock.json). Old product names map to their current ones.
+  const OLD_NAMES = { 'Sauvage': 'Sauvage Eau de Parfum', 'Polo Red': 'Polo Red Eau de Parfum', 'Born in Roma': 'Uomo Born in Roma Rendez-Vous Ruby Eau de Toilette' };
+  const soldOutList = fetch('stock.json', { cache: 'no-store' }).then(res => res.json()).then(data => data.soldOut || []).catch(() => []);
+  function markSoldOut(){
+    soldOutList.then(list => {
+      bagBody.querySelectorAll('.bag-item').forEach(row => {
+        if (!list.includes(OLD_NAMES[row.dataset.name] || row.dataset.name)) return;
+        row.classList.add('sold');
+        row.querySelector('.qty').textContent = 'Sold out. Please remove it to continue.';
+      });
+    });
+  }
+
   function render(){
     const cart = getCart();
     document.getElementById('cartCount').textContent = cartCount(cart);
@@ -269,6 +284,8 @@
         render();
       });
     });
+
+    markSoldOut();
 
     document.getElementById('payBtn').addEventListener('click', () => {
       const btn = document.getElementById('payBtn');
