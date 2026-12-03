@@ -1,4 +1,4 @@
 {
   "howTo": "To stop selling a fragrance, add its exact name to soldOut, in quotes, with commas between names. Remove the name to sell it again.",
-  "soldOut": ["Eros"]
+  "soldOut": []
 }
